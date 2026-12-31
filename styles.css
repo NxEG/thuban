@@ -49,8 +49,11 @@ body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Arial", sans-serif
 .score b { font-size: 20px; }
 
 .board-card { padding: 12px; }
-.board-wrap { position: relative; }
-canvas { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--bg); touch-action: none; }
+/* الملعب مربّع بالتعريف: الحاوية بتحدد المساحة، والكانفس بيملاها.
+   قبل كده كان `height:auto` على الكانفس، فلو المتصفح ما حسبش النسبة
+   الحاوية بتنهار والزراير بتطلع فوق لوحدها. */
+.board-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; }
+canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border-radius: 12px; background: var(--bg); touch-action: none; }
 .overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
   background: color-mix(in srgb, var(--card) 88%, transparent); border-radius: 12px; text-align: center; padding: 16px; }
 .overlay.hide { display: none; }
