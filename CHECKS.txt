@@ -1,7 +1,7 @@
 CHECKS — مخرَج بوابات البناء الحرفى (بدون وقت، عشان الزيب يفضل حتمى؛ التاريخ فى BUILD.txt)
 
 ## stamp_version.py (رقم الإصدار على كل أصل)
-V=ccb7b0be  (من 4 أصل)
+V=4bb64a4a  (من 4 أصل)
 
 ## node --check app.js
 OK: syntax
