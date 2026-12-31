@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ثُعبان — لعبة الأفعى العربية، بدون إنترنت</title>
+<meta name="description" content="لعبة ثُعبان: حرّك الأفعى بالمفاتيح أو باللمس، كُل النقط وزوّد طولك، بسرعة بتزيد مع كل مستوى. أرقام عربية، وضع ليلى، وأفضل نتيجة بتتحفظ على جهازك. تعمل بدون إنترنت وبلا حساب.">
+<meta name="theme-color" content="#113A4A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<script>try{var q=new URLSearchParams(location.search).get('theme');var K='thuban-theme';var t=(q==='dark'||q==='light')?q:localStorage.getItem(K);if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=8111774d">
+<link rel="canonical" href="https://nxeg.github.io/thuban/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ثُعبان">
+<meta property="og:title" content="ثُعبان — لعبة الأفعى العربية">
+<meta property="og:description" content="حرّك باللمس أو بالمفاتيح، كُل النقط وزوّد طولك، والسرعة بتزيد مع المستوى. بدون إنترنت.">
+<meta property="og:url" content="https://nxeg.github.io/thuban/">
+<meta property="og:image" content="https://nxeg.github.io/thuban/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ثُعبان — لعبة الأفعى العربية">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ثُعبان — لعبة الأفعى العربية">
+<meta name="twitter:description" content="لعبة أفعى عربية باللمس والمفاتيح، بسرعة بتزيد مع المستوى، وبدون إنترنت.">
+<meta name="twitter:image" content="https://nxeg.github.io/thuban/assets/img/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"ثُعبان","alternateName":"Thuban","applicationCategory":"Game","operatingSystem":"Web","browserRequirements":"requires JavaScript","inLanguage":"ar","url":"https://nxeg.github.io/thuban/","description":"لعبة أفعى عربية تعمل بدون إنترنت: تحكم باللمس أو المفاتيح، سرعة تزيد مع المستوى، وأفضل نتيجة محفوظة على الجهاز.","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="36" height="36">
+      <div>
+        <h1>ثُعبان</h1>
+        <p>لعبة الأفعى — باللمس أو المفاتيح</p>
+      </div>
+    </div>
+    <button id="theme" class="icon-btn" type="button" aria-label="تبديل الوضع الليلي" aria-pressed="false"><span id="theme-ico" aria-hidden="true">◐</span></button>
+  </header>
+
+  <main>
+    <section class="card scores" aria-live="polite">
+      <div class="score"><span class="k">النقط</span><b id="score">٠</b></div>
+      <div class="score"><span class="k">أفضل نتيجة</span><b id="best">٠</b></div>
+      <div class="score"><span class="k">المستوى</span><b id="level">١</b></div>
+    </section>
+
+    <section class="card board-card">
+      <div class="board-wrap">
+        <canvas id="board" width="600" height="600" role="img" aria-label="ملعب اللعبة"></canvas>
+        <div id="overlay" class="overlay">
+          <p id="ov-title">جاهز؟</p>
+          <p id="ov-sub" class="ov-sub">حرّك بالسهام أو باسحب على الملعب</p>
+          <button id="start" class="btn" type="button">ابدأ اللعب</button>
+        </div>
+      </div>
+      <div class="row">
+        <button id="pause" class="btn ghost" type="button">إيقاف مؤقت</button>
+        <button id="restart" class="btn ghost" type="button">من الأول</button>
+      </div>
+    </section>
+
+    <section class="card pad-card">
+      <p class="pad-hint">أو استخدم الأزرار:</p>
+      <div class="pad" role="group" aria-label="أزرار الحركة">
+        <button class="pad-btn up" data-dir="up" type="button" aria-label="فوق">▲</button>
+        <button class="pad-btn left" data-dir="left" type="button" aria-label="شمال">◀</button>
+        <button class="pad-btn right" data-dir="right" type="button" aria-label="يمين">▶</button>
+        <button class="pad-btn down" data-dir="down" type="button" aria-label="تحت">▼</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>إزّاى تلعب</h2>
+      <ul class="plain">
+        <li>التحكم: الأسهم أو <span class="mono">W A S D</span>، أو اسحب على الملعب، أو الأزرار فوق.</li>
+        <li>كل نقطة = ١٠ نقط، وكل ٥ نقط المستوى بيزيد والسرعة بتزيد معاه.</li>
+        <li>الحيطة والجسم بيمنعوك — التصادم بينهى الجولة.</li>
+        <li>أفضل نتيجة بتتحفظ على جهازك، ومفيش نتايج على السيرفر.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>الخصوصية</h2>
+      <p>مفيش سيرفر ولا حساب ولا إعلانات. النتيجة الأفضل بتتخزن فى متصفحك (<span class="mono">localStorage</span> بمفتاح <span class="mono">thuban-best</span>) ومش بتتبعت لأى مكان.</p>
+      <p><a href="privacy.html">تفاصيل الخصوصية</a></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>ثُعبان — إعادة بناء عربية كاملة للعبة أفعى مفتوحة المصدر (MIT). <a href="privacy.html">الخصوصية</a> · <a href="/">بقية الأدوات</a></p>
+  </footer>
+</div>
+<script src="app.js?v=8111774d"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js?v=8111774d').catch(function () {}); });
+  }
+</script>
+</body>
+</html>

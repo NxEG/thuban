@@ -1,0 +1,81 @@
+:root {
+  --bg: #eef3f4;
+  --card: #ffffff;
+  --ink: #0d222b;
+  --muted: #40525a;
+  --line: #cfdbe0;
+  --brand: #113A4A;
+  --brand-ink: #ffffff;
+  --accent: #0f6b52;
+  --radius: 16px;
+  --pad: 16px;
+}
+html[data-theme="dark"] {
+  --bg: #08141a;
+  --card: #0f2027;
+  --ink: #e8f2f5;
+  --muted: #a9c1cb;
+  --line: #1d3440;
+  --brand: #7FD1B0;
+  --brand-ink: #04120d;
+  --accent: #7FD1B0;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --bg: #08141a; --card: #0f2027; --ink: #e8f2f5; --muted: #a9c1cb;
+    --line: #1d3440; --brand: #7FD1B0; --brand-ink: #04120d; --accent: #7FD1B0;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Arial", sans-serif; font-size: 16px; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+.wrap { max-width: 560px; margin: 0 auto; padding: 0 14px 26px; }
+
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  height: 60px; margin: 0 -14px 12px; padding: 0 14px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
+.brand h1 { margin: 0; font-size: 18px; line-height: 1.2; }
+.brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.icon-btn { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font-size: 18px; cursor: pointer; }
+.icon-btn:focus-visible, .btn:focus-visible, .pad-btn:focus-visible, canvas:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--pad); margin: 0 0 12px; }
+.card h2 { margin: 0 0 8px; font-size: 15px; }
+
+.scores { display: flex; gap: 8px; justify-content: space-between; text-align: center; }
+.score { flex: 1; }
+.score .k { display: block; font-size: 12px; color: var(--muted); }
+.score b { font-size: 20px; }
+
+.board-card { padding: 12px; }
+.board-wrap { position: relative; }
+canvas { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--bg); touch-action: none; }
+.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  background: color-mix(in srgb, var(--card) 88%, transparent); border-radius: 12px; text-align: center; padding: 16px; }
+.overlay.hide { display: none; }
+.overlay p { margin: 0; font-size: 18px; font-weight: 700; }
+.overlay .ov-sub { font-size: 13px; font-weight: 400; color: var(--muted); }
+
+.row { display: flex; gap: 8px; margin-top: 10px; }
+.btn { flex: 1; min-height: 44px; padding: 10px 14px; font: inherit; font-size: 15px; font-weight: 700;
+  color: var(--brand-ink); background: var(--brand); border: 1px solid var(--brand); border-radius: 12px; cursor: pointer; }
+.btn.ghost { color: var(--ink); background: var(--card); border-color: var(--line); }
+.btn:active { transform: translateY(1px); }
+
+.pad-card { text-align: center; }
+.pad-hint { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.pad { display: grid; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(2, 56px); gap: 8px; justify-content: center; }
+.pad-btn { width: 56px; height: 56px; font-size: 20px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); cursor: pointer; }
+.pad-btn:active { background: var(--brand); color: var(--brand-ink); }
+.pad-btn.up { grid-column: 2; grid-row: 1; }
+.pad-btn.left { grid-column: 1; grid-row: 2; }
+.pad-btn.down { grid-column: 2; grid-row: 2; }
+.pad-btn.right { grid-column: 3; grid-row: 2; }
+
+.plain { margin: 0; padding-inline-start: 18px; font-size: 14.5px; }
+.plain li { margin: 4px 0; }
+.mono { font-family: ui-monospace, "Courier New", monospace; direction: ltr; unicode-bidi: isolate; }
+a { color: var(--accent); }
+.foot { margin-top: 6px; font-size: 12.5px; color: var(--muted); text-align: center; }
