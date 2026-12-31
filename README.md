@@ -15,7 +15,10 @@
 - `مسافة` أو `P` إيقاف مؤقت.
 
 ## البناء والفحص
+`tools/stamp_version.py` مرفق جوه الحزمة — هو اللى بيحسب رقم `?v=` من بايتات كل ملف:
 ```
+python3 tools/stamp_version.py .
+
 node --check app.js
 node tests/smoke.js
 python3 ../app-publish/check_head.py .
