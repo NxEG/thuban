@@ -82,7 +82,7 @@
     ctx.fillStyle = c.bg;
     ctx.fillRect(0, 0, cv.width, cv.height);
     /* شبكة خفيفة */
-    ctx.strokeStyle = c.line; ctx.globalAlpha = 0.95; ctx.lineWidth = 1;
+    ctx.strokeStyle = c.ink; ctx.globalAlpha = 0.13; ctx.lineWidth = 1;
     for (var i = 1; i < COLS; i++) {
       ctx.beginPath(); ctx.moveTo(i * CELL, 0); ctx.lineTo(i * CELL, cv.height); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(0, i * CELL); ctx.lineTo(cv.width, i * CELL); ctx.stroke();
